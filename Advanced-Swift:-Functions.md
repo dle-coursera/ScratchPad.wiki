@@ -6,7 +6,7 @@
 
 3. Create functions with either func keyword, or with { }
 
-`Named function`
+### Named function
 
 ```
 func doubler(i: Int) -> Int { 
@@ -14,7 +14,7 @@ func doubler(i: Int) -> Int {
 }
 ```
 
-Anonymous functions
+### Anonymous functions
 let doubler = { (i: Int) -> Int in 
 	return i*2 
 }
