@@ -92,5 +92,36 @@ func isMultipleOf(n: Int) -> Int -> Bool {
 let evens = nums.filter(isMultipleOf(n: 2))
 ```
 
-## Functions as Data
+## Functions as Delegates
+
+Define a protocol, the delegate implements that protocol and it registers itself as the delegate so that it gets callback.
+
+```
+protocol Observable {
+   mutating func register(observer: Observer)
+}
+```
+
+```
+protocol Observer {
+   func receive(event: Any)
+}
+```
+
+```
+struct EventGenerator: Observable {
+   var observers: [Observer] = []
+   
+   mutating func register(observer: Observer) {
+      observers.append(observer)
+   }
+
+   func fireEvents(event: Any) {
+      for observer in observers {
+         observer.receive(event)
+      }
+   }
+}
+```
+
 
