@@ -60,7 +60,7 @@ b) `myArray.sort(>)` // [3, 2, 1]
 c) 
 ```
 let animals = ["elephant", "zebra", "dog"]
-      animals.sort { lhs, rhs in
+animals.sort { lhs, rhs in
                let l = lhs.characters.reverse()
 	       let r = rhs.characters.reverse()
 	       return l.lexicographicalCompare(r)
@@ -74,22 +74,22 @@ A sequence of functions that takes in a single argument and returns another func
 **Before**
 
 ```
-	func isMultipleOf(n: Int, i: Int) -> Bool {
-		return i%n == 0
-	}
+func isMultipleOf(n: Int, i: Int) -> Bool {
+   return i%n == 0
+}
 
-	let nums = 1...10
-	let evens = nums.filter { isMultipleOf(n: 2, i: $0) }
+let nums = 1...10
+let evens = nums.filter { isMultipleOf(n: 2, i: $0) }
 ```
 
 **After**
 
 ```
-	func isMultipleOf(n: Int) -> Int -> Bool {
-		return { i in i%n == 0 }
-	}
+func isMultipleOf(n: Int) -> Int -> Bool {
+   return { i in i%n == 0 }
+}
 
-	let evens = nums.filter(isMultipleOf(n: 2))
+let evens = nums.filter(isMultipleOf(n: 2))
 ```
 
 ## Functions as Data
