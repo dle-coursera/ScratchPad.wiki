@@ -22,22 +22,29 @@ let doubler = { (i: Int) -> Int in
 ```
 
 **Tips and Tricks**
+
 Don't need to assign function to a variable
+
 ```[1, 2, 3].map( { (i: Int) -> Int in return i * 2 } ) ```
 
 Compiler infers type
+
 ```[1, 2, 3].map( { i in return i * 2 } )```
 
 Single line closure expression, don't need return
+
 ```[1, 2, 3].map( { i in i * 2 } )```
 
 Short hard for arguments
+
 ```[1, 2, 3].map( { $0 * 2 } )```
 
 Trailing closure syntax
+
 ```[1, 2, 3].map() { $0 * 2 }```
 
 Function has no arugments. Leave off parenthesis after function name
+
 ```[1, 2, 3].map { $0 * 2 }```
 
 ##Flexibility through Functions
@@ -50,21 +57,22 @@ a) `myArray.sort()` // [1, 2, 3]
 
 b) `myArray.sort(>)` // [3, 2, 1]
 
-c) ```
-    let animals = ["elephant", "zebra", "dog"]
-    animals.sort { lhs, rhs in
-                   let l = lhs.characters.reverse()
-		   let r = rhs.characters.reverse()
-		   return l.lexicographicalCompare(r)
-		}
+c) 
+```
+let animals = ["elephant", "zebra", "dog"]
+      animals.sort { lhs, rhs in
+               let l = lhs.characters.reverse()
+	       let r = rhs.characters.reverse()
+	       return l.lexicographicalCompare(r)
+	     }
 ```
 
-##Curried Functions
- A sequence of functions that takes in a single argument and returns another function
+## Curried Functions
 
-`Example`
+A sequence of functions that takes in a single argument and returns another function
 
-Before
+**Before**
+
 ```
 	func isMultipleOf(n: Int, i: Int) -> Bool {
 		return i%n == 0
@@ -74,7 +82,8 @@ Before
 	let evens = nums.filter { isMultipleOf(n: 2, i: $0) }
 ```
 
-After
+**After**
+
 ```
 	func isMultipleOf(n: Int) -> Int -> Bool {
 		return { i in i%n == 0 }
@@ -83,5 +92,5 @@ After
 	let evens = nums.filter(isMultipleOf(n: 2))
 ```
 
-##Functions as Data
+## Functions as Data
 
